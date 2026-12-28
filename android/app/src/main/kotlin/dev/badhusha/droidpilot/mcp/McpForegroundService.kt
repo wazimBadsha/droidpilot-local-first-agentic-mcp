@@ -8,6 +8,7 @@ import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.os.IBinder
+import android.util.Log
 import dev.badhusha.droidpilot.DroidPilotApp
 import dev.badhusha.droidpilot.R
 import dev.badhusha.droidpilot.brand.ProductIdentity
@@ -27,6 +28,7 @@ class McpForegroundService : Service() {
                 return START_NOT_STICKY
             }
             else -> {
+                Log.i("DroidPilot", "McpForegroundService starting MCP HTTP server")
                 ensureNotificationChannel()
                 val notification = buildNotification("${ProductIdentity.DEFAULT_BIND_ADDRESS}:${ProductIdentity.DEFAULT_PORT}")
                 startForeground(NOTIFICATION_ID, notification)

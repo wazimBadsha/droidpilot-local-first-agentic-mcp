@@ -20,9 +20,14 @@ import dev.badhusha.droidpilot.security.TokenAuthenticator
 import java.security.SecureRandom
 import java.time.Instant
 import java.util.Base64
+import android.util.Log
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 
 /**
  * Process-scoped runtime coordinating persistent policy preferences, encrypted Bearer token,
@@ -68,6 +73,7 @@ class DroidPilotRuntime(context: Context) {
     private val _workflowRuns = MutableStateFlow<List<WorkflowRunSummary>>(emptyList())
     val workflowRuns: StateFlow<List<WorkflowRunSummary>> = _workflowRuns.asStateFlow()
 
+    private val ioScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private var server: McpHttpServer? = null
 
     init {
@@ -79,30 +85,45 @@ class DroidPilotRuntime(context: Context) {
         syncState()
     }
 
-    fun startServer(): Result<Unit> = runCatching {
-        if (server == null) {
-            server = McpHttpServer(
-                host = ProductIdentity.DEFAULT_BIND_ADDRESS,
-                port = ProductIdentity.DEFAULT_PORT,
-                authenticator = authenticator,
-                auditLog = auditLog,
-                approvalStore = approvalStore,
-                idempotencyGuard = idempotencyGuard,
-                bridgeProvider = { accessibilityBridge },
-                enabledToolsProvider = { _enabledTools.value },
-                requireApprovalForMutationsProvider = { _serverState.value.requireApprovalForMutations },
-                onStateChanged = { syncState() },
-            )
+    fun startServer(): Result<Unit> {
+        ioScope.launch {
+            runCatching {
+                val active = server ?: McpHttpServer(
+                    host = ProductIdentity.DEFAULT_BIND_ADDRESS,
+                    port = ProductIdentity.DEFAULT_PORT,
+                    authenticator = authenticator,
+                    auditLog = auditLog,
+                    approvalStore = approvalStore,
+                    idempotencyGuard = idempotencyGuard,
+                    bridgeProvider = { accessibilityBridge },
+                    enabledToolsProvider = { _enabledTools.value },
+                    requireApprovalForMutationsProvider = { _serverState.value.requireApprovalForMutations },
+                    onStateChanged = { syncState() },
+                ).also { server = it }
+                active.start()
+                _serverState.value = _serverState.value.copy(running = true)
+                syncState()
+            }.onFailure { err ->
+                Log.e("DroidPilot", "Failed to start MCP server", err)
+                _serverState.value = _serverState.value.copy(running = false)
+                auditLog.append(
+                    "SERVER_START_FAILED",
+                    "${err::class.java.simpleName}: ${err.message.orEmpty()}",
+                    VerificationStatus.FAILED,
+                )
+                syncState()
+            }
         }
-        server?.start()
-        _serverState.value = _serverState.value.copy(running = true)
-        syncState()
+        return Result.success(Unit)
     }
 
     fun stopServer() {
-        server?.stop()
-        _serverState.value = _serverState.value.copy(running = false)
-        syncState()
+        ioScope.launch {
+            runCatching { server?.stop() }
+                .onFailure { err -> Log.e("DroidPilot", "Failed to stop MCP server", err) }
+            _serverState.value = _serverState.value.copy(running = false)
+            syncState()
+        }
     }
 
     fun setToolEnabled(toolName: String, enabled: Boolean) {
