@@ -1,0 +1,53 @@
+/* GENERATED FILE — Edit brand/design-tokens.json and run packages/config-tools/generate-theme.mjs */
+:root, [data-theme="dark"] {
+  --dp-canvas: #0B0F14;
+  --dp-surface: #111720;
+  --dp-surface-elevated: #17202B;
+  --dp-surface-sunken: #080B0F;
+  --dp-border: #222E3C;
+  --dp-border-strong: #314154;
+  --dp-text-primary: #EDF2F7;
+  --dp-text-secondary: #9FB0C3;
+  --dp-text-muted: #708296;
+  --dp-primary: #14B8A6;
+  --dp-primary-hover: #2DD4BF;
+  --dp-primary-container: #0D2F2E;
+  --dp-on-primary: #042320;
+  --dp-telemetry: #38BDF8;
+  --dp-telemetry-container: #0C293B;
+  --dp-verified: #10B981;
+  --dp-verified-container: #0B2B20;
+  --dp-approval: #F59E0B;
+  --dp-approval-container: #332208;
+  --dp-blocked: #EF4444;
+  --dp-blocked-container: #351113;
+  --dp-font-sans: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --dp-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --dp-radius-sm: 6px;
+  --dp-radius-md: 10px;
+  --dp-radius-lg: 14px;
+  --dp-radius-pill: 999px;
+}
+[data-theme="light"] {
+  --dp-canvas: #F5F7FA;
+  --dp-surface: #FFFFFF;
+  --dp-surface-elevated: #EEF2F6;
+  --dp-surface-sunken: #E7ECF2;
+  --dp-border: #D4DCE6;
+  --dp-border-strong: #B2C0D0;
+  --dp-text-primary: #0F172A;
+  --dp-text-secondary: #435368;
+  --dp-text-muted: #627388;
+  --dp-primary: #0F766E;
+  --dp-primary-hover: #115E59;
+  --dp-primary-container: #CCFBF1;
+  --dp-on-primary: #FFFFFF;
+  --dp-telemetry: #0369A1;
+  --dp-telemetry-container: #E0F2FE;
+  --dp-verified: #047857;
+  --dp-verified-container: #D1FAE5;
+  --dp-approval: #B45309;
+  --dp-approval-container: #FEF3C7;
+  --dp-blocked: #B91C1C;
+  --dp-blocked-container: #FEE2E2;
+}

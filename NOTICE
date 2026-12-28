@@ -1,0 +1,15 @@
+DroidPilot MCP
+Copyright 2026 Badhusha K (https://github.com/wazimBadsha)
+Contact: connectmemba@gmail.com | Portfolio: https://badhusha-dev.vercel.app/
+
+This product is an original, clean-room implementation authored independently
+under the Apache License, Version 2.0 (see LICENSE). It contains zero source
+code copied, forked, or mechanically translated from third-party GPLv3 Android
+remote-control projects.
+
+Protocol interoperability targets publicly documented specifications:
+- Model Context Protocol (MCP) Streamable HTTP & JSON-RPC 2.0 (2025-03-26)
+- OAuth 2.1 Authorization Framework & PKCE (RFC 7636)
+- Android AccessibilityService & AndroidX platform APIs
+
+See THIRD_PARTY_NOTICES.md for all build-time and runtime library dependencies.

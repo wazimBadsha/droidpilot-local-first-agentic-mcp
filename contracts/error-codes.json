@@ -1,0 +1,14 @@
+{
+  "codes": {
+    "DP_AUTH_REQUIRED": { "httpStatus": 401, "retryable": false, "summary": "Missing or invalid Bearer token or OAuth JWT." },
+    "DP_RATE_LIMITED": { "httpStatus": 429, "retryable": true, "summary": "Caller exceeded request rate limit." },
+    "DP_POLICY_DENIED": { "httpStatus": 403, "retryable": false, "summary": "Step blocked by server-side tool allowlist or sensitive-app denylist." },
+    "DP_APPROVAL_REQUIRED": { "httpStatus": 409, "retryable": false, "summary": "Explicit payload-bound human approval is required before execution." },
+    "DP_APPROVAL_TAMPERED": { "httpStatus": 403, "retryable": false, "summary": "Approval payload SHA-256 digest mismatch; execution aborted." },
+    "DP_APPROVAL_EXPIRED": { "httpStatus": 410, "retryable": false, "summary": "Approval TTL expired prior to execution." },
+    "DP_IDEMPOTENCY_CONFLICT": { "httpStatus": 409, "retryable": false, "summary": "Caller reused a stepId with a different payload digest." },
+    "DP_STALE_UI": { "httpStatus": 409, "retryable": false, "summary": "Screen fingerprint failed to change or postcondition was missing." },
+    "DP_DEVICE_UNREACHABLE": { "httpStatus": 503, "retryable": true, "summary": "Target Android MCP endpoint could not be reached." },
+    "DP_CANCELLED": { "httpStatus": 499, "retryable": false, "summary": "Workflow run cancelled by user abort signal." }
+  }
+}

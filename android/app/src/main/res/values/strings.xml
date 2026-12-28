@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DroidPilot MCP</string>
+    <string name="accessibility_service_label">DroidPilot MCP Accessibility Bridge</string>
+    <string name="accessibility_service_description">Allows explicitly approved local or remote AI agents to read visible screen structure and perform approved actions. Sensitive apps and self-UI are blocked by policy.</string>
+    <string name="notification_channel_server">DroidPilot MCP Server</string>
+    <string name="notification_server_running">MCP server running on %1$s</string>
+</resources>

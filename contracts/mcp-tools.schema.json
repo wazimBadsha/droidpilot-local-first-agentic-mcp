@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DroidPilot MCP Tool Catalog",
+  "protocolVersion": "2025-03-26",
+  "tools": [
+    { "name": "screen_snapshot", "layer": "android", "riskTier": "READ_ONLY", "defaultEnabled": true, "description": "Read semantic UI hierarchy and optional screenshot of the active Android window." },
+    { "name": "node_find", "layer": "android", "riskTier": "READ_ONLY", "defaultEnabled": true, "description": "Search visible UI nodes by label, resource id, or role." },
+    { "name": "node_inspect", "layer": "android", "riskTier": "READ_ONLY", "defaultEnabled": true, "description": "Inspect bounds, flags, and actions for a single UI node." },
+    { "name": "screen_wait_idle", "layer": "android", "riskTier": "READ_ONLY", "defaultEnabled": true, "description": "Wait until the UI tree stabilizes within a bounded timeout." },
+    { "name": "app_list", "layer": "android", "riskTier": "READ_ONLY", "defaultEnabled": true, "description": "List launchable non-sensitive installed applications." },
+    { "name": "app_launch", "layer": "android", "riskTier": "READ_ONLY", "defaultEnabled": true, "description": "Launch an allowlisted Android application by package name." },
+    { "name": "gesture_tap", "layer": "android", "riskTier": "STATE_CHANGE", "defaultEnabled": true, "description": "Tap a verified UI node or screen coordinate." },
+    { "name": "gesture_scroll", "layer": "android", "riskTier": "READ_ONLY", "defaultEnabled": true, "description": "Scroll vertically or horizontally to inspect offscreen content." },
+    { "name": "input_draft_text", "layer": "android", "riskTier": "DRAFT", "defaultEnabled": true, "description": "Insert text into a focused editable field without submitting or sending." },
+    { "name": "nav_back", "layer": "android", "riskTier": "READ_ONLY", "defaultEnabled": true, "description": "Trigger Android Back navigation." },
+    { "name": "nav_home", "layer": "android", "riskTier": "READ_ONLY", "defaultEnabled": true, "description": "Navigate to the Android home screen." },
+    { "name": "intent_dispatch", "layer": "android", "riskTier": "STATE_CHANGE", "defaultEnabled": false, "description": "Dispatch an explicit external Intent (same-package targets blocked)." },
+    { "name": "uri_open", "layer": "android", "riskTier": "STATE_CHANGE", "defaultEnabled": false, "description": "Open an external https/http URI after SSRF validation." },
+    { "name": "shell_execute", "layer": "android", "riskTier": "DESTRUCTIVE", "defaultEnabled": false, "description": "Run a guarded shell command (disabled by default; no auto-elevation with env/workdir)." },
+    { "name": "file_delete", "layer": "android", "riskTier": "DESTRUCTIVE", "defaultEnabled": false, "description": "Delete a user-scoped file after explicit human approval." },
+    { "name": "notification_read", "layer": "android", "riskTier": "READ_ONLY", "defaultEnabled": false, "description": "Read non-self notifications (opt-in; OTP exposure warning)." },
+    { "name": "workflow_plan", "layer": "orchestrator", "riskTier": "READ_ONLY", "defaultEnabled": true, "description": "Decompose a natural-language task into a policy-checked execution plan." },
+    { "name": "workflow_approve", "layer": "orchestrator", "riskTier": "STATE_CHANGE", "defaultEnabled": true, "description": "Grant a single-use approval bound to an exact SHA-256 payload hash." },
+    { "name": "workflow_execute", "layer": "orchestrator", "riskTier": "STATE_CHANGE", "defaultEnabled": true, "description": "Run a planned workflow with idempotency, verification, and redacted auditing." },
+    { "name": "workflow_cancel", "layer": "orchestrator", "riskTier": "STATE_CHANGE", "defaultEnabled": true, "description": "Immediately abort an active workflow run." },
+    { "name": "workflow_report", "layer": "orchestrator", "riskTier": "READ_ONLY", "defaultEnabled": true, "description": "Fetch the redacted, evidence-backed report for a workflow run." },
+    { "name": "device_list", "layer": "orchestrator", "riskTier": "READ_ONLY", "defaultEnabled": true, "description": "List registered target Android devices without exposing credentials." }
+  ]
+}

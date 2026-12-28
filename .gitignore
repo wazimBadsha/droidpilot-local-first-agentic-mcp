@@ -1,0 +1,32 @@
+# Dependencies & build outputs
+node_modules/
+apps/web/dist/
+.gradle/
+android/.gradle/
+android/build/
+android/*/build/
+android/.kotlin/
+android/local.properties
+*.apk
+*.aab
+*.keystore
+*.jks
+keystore.properties
+
+# Secrets & local configs (NEVER commit)
+.env
+.env.*
+!.env.example
+*.local.json
+*.local.yaml
+*.local.yml
+audit-logs/
+*.jsonl
+
+# OS / IDE metadata
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.log

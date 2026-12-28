@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DroidPilot Workflow Plan & Report Contract",
+  "type": "object",
+  "required": ["planId", "goal", "steps", "approvalCheckpoints", "readOnlyDefault"],
+  "properties": {
+    "planId": { "type": "string", "minLength": 8 },
+    "goal": { "type": "string", "minLength": 1 },
+    "deviceId": { "type": "string" },
+    "readOnlyDefault": { "type": "boolean", "const": true },
+    "matchedWorkflows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" }
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "tool", "riskTier", "summary"],
+        "properties": {
+          "id": { "type": "string" },
+          "tool": { "type": "string" },
+          "targetApp": { "type": ["string", "null"] },
+          "riskTier": {
+            "enum": ["READ_ONLY", "DRAFT", "STATE_CHANGE", "EXTERNAL_SEND", "DESTRUCTIVE", "SENSITIVE_APP"]
+          },
+          "args": { "type": "object" },
+          "summary": { "type": "string" },
+          "expect": { "type": "object" }
+        }
+      }
+    },
+    "approvalCheckpoints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["stepId", "approvalId", "payloadHash", "riskTier", "summary"],
+        "properties": {
+          "stepId": { "type": "string" },
+          "approvalId": { "type": "string" },
+          "payloadHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "riskTier": { "type": "string" },
+          "summary": { "type": "string" }
+        }
+      }
+    }
+  }
+}

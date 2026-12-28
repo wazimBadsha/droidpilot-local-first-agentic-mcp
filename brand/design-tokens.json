@@ -1,0 +1,80 @@
+{
+  "name": "DroidPilot Precision Instrument",
+  "version": "2.0.0",
+  "color": {
+    "dark": {
+      "canvas": "#0B0F14",
+      "surface": "#111720",
+      "surfaceElevated": "#17202B",
+      "surfaceSunken": "#080B0F",
+      "border": "#222E3C",
+      "borderStrong": "#314154",
+      "textPrimary": "#EDF2F7",
+      "textSecondary": "#9FB0C3",
+      "textMuted": "#708296",
+      "primary": "#14B8A6",
+      "primaryHover": "#2DD4BF",
+      "primaryContainer": "#0D2F2E",
+      "onPrimary": "#042320",
+      "telemetry": "#38BDF8",
+      "telemetryContainer": "#0C293B",
+      "verified": "#10B981",
+      "verifiedContainer": "#0B2B20",
+      "approval": "#F59E0B",
+      "approvalContainer": "#332208",
+      "blocked": "#EF4444",
+      "blockedContainer": "#351113"
+    },
+    "light": {
+      "canvas": "#F5F7FA",
+      "surface": "#FFFFFF",
+      "surfaceElevated": "#EEF2F6",
+      "surfaceSunken": "#E7ECF2",
+      "border": "#D4DCE6",
+      "borderStrong": "#B2C0D0",
+      "textPrimary": "#0F172A",
+      "textSecondary": "#435368",
+      "textMuted": "#627388",
+      "primary": "#0F766E",
+      "primaryHover": "#115E59",
+      "primaryContainer": "#CCFBF1",
+      "onPrimary": "#FFFFFF",
+      "telemetry": "#0369A1",
+      "telemetryContainer": "#E0F2FE",
+      "verified": "#047857",
+      "verifiedContainer": "#D1FAE5",
+      "approval": "#B45309",
+      "approvalContainer": "#FEF3C7",
+      "blocked": "#B91C1C",
+      "blockedContainer": "#FEE2E2"
+    }
+  },
+  "typography": {
+    "fontSans": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+    "fontMono": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+    "scale": {
+      "display": { "sizePx": 48, "lineHeight": 1.08, "weight": 700, "tracking": "-0.03em" },
+      "h1": { "sizePx": 32, "lineHeight": 1.18, "weight": 700, "tracking": "-0.025em" },
+      "h2": { "sizePx": 24, "lineHeight": 1.25, "weight": 650, "tracking": "-0.02em" },
+      "h3": { "sizePx": 18, "lineHeight": 1.35, "weight": 600, "tracking": "-0.01em" },
+      "body": { "sizePx": 15, "lineHeight": 1.6, "weight": 400, "tracking": "0em" },
+      "small": { "sizePx": 13, "lineHeight": 1.5, "weight": 500, "tracking": "0em" },
+      "micro": { "sizePx": 11, "lineHeight": 1.4, "weight": 600, "tracking": "0.06em" }
+    }
+  },
+  "spacingPx": {
+    "xs": 4,
+    "sm": 8,
+    "md": 16,
+    "lg": 24,
+    "xl": 32,
+    "2xl": 48,
+    "3xl": 72
+  },
+  "radiusPx": {
+    "sm": 6,
+    "md": 10,
+    "lg": 14,
+    "pill": 999
+  }
+}

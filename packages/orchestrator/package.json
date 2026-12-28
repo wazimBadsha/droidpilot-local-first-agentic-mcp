@@ -1,0 +1,19 @@
+{
+  "name": "@droidpilot/orchestrator",
+  "version": "2.0.0",
+  "description": "Zero-dependency, policy-enforced Android AI workflow orchestrator for DroidPilot MCP",
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": "Badhusha K <connectmemba@gmail.com>",
+  "homepage": "https://github.com/wazimBadsha/droidpilot-local-first-agentic-mcp",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

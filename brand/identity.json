@@ -1,0 +1,31 @@
+{
+  "productName": "DroidPilot MCP",
+  "shortName": "DroidPilot",
+  "tagline": "Local-first, policy-enforced Android AI agent platform built on MCP.",
+  "description": "Delegate everyday Android tasks to AI assistants with read-only defaults, cryptographic human approvals, verified screen transitions, and redacted audit trails.",
+  "version": "2.0.0",
+  "license": "Apache-2.0",
+  "androidPackage": "dev.badhusha.droidpilot",
+  "mcpProtocolVersion": "2025-03-26",
+  "owner": {
+    "name": "Badhusha K",
+    "email": "connectmemba@gmail.com",
+    "githubUsername": "wazimBadsha",
+    "github": "https://github.com/wazimBadsha",
+    "repo": "https://github.com/wazimBadsha/droidpilot-local-first-agentic-mcp",
+    "repoGit": "https://github.com/wazimBadsha/droidpilot-local-first-agentic-mcp.git",
+    "portfolio": "https://badhusha-dev.vercel.app/",
+    "linkedin": "https://www.linkedin.com/in/badhushak",
+    "x": "https://x.com/badhusha0071"
+  },
+  "defaults": {
+    "bindAddress": "127.0.0.1",
+    "port": 8787,
+    "readOnlyFirst": true,
+    "approvalTtlMs": 300000,
+    "maxReadRetries": 2,
+    "maxMutationAttempts": 1,
+    "blockLocalNetworkDownloads": true
+  },
+  "positioning": "My AI agent can securely understand my request, interact with my Android device, complete approved workflows, verify results, and report what happened."
+}

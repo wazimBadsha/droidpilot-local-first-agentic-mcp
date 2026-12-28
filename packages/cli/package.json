@@ -1,0 +1,17 @@
+{
+  "name": "@droidpilot/cli",
+  "version": "2.0.0",
+  "description": "Developer CLI and stdio MCP gateway for DroidPilot MCP",
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": "Badhusha K <connectmemba@gmail.com>",
+  "bin": {
+    "droidpilot": "./bin/droidpilot.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}
