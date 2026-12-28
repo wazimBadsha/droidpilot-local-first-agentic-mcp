@@ -22,6 +22,7 @@ These libraries are resolved from Maven Central / Google Maven at build time and
 | AndroidX Core / Activity / Lifecycle / Navigation | `androidx.*` | Apache-2.0 | https://github.com/androidx/androidx |
 | Jetpack Compose & Material 3 | `androidx.compose.*` | Apache-2.0 | https://github.com/androidx/androidx |
 | Ktor Server (CIO) & Content Negotiation | `io.ktor:*` | Apache-2.0 | https://github.com/ktorio/ktor |
+| SLF4J API (transitive via Ktor) | `org.slf4j:slf4j-api` | MIT | https://www.slf4j.org/license.html |
 | JUnit 4 (test-only) | `junit:junit` | EPL-1.0 | https://github.com/junit-team/junit4 |
 
 ## Public Standards Referenced

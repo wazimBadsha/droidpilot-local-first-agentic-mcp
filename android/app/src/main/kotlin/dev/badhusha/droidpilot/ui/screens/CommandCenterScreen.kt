@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -24,9 +25,11 @@ import dev.badhusha.droidpilot.ui.theme.LocalSemanticColors
 @Composable
 fun CommandCenterScreen(
     serverState: ServerConfigState,
+    enabledToolCount: Int,
     pendingApprovalCount: Int,
     recentRuns: List<WorkflowRunSummary>,
     onToggleServer: () -> Unit,
+    onOpenAccessibilitySettings: () -> Unit,
     onStartTask: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -49,11 +52,11 @@ fun CommandCenterScreen(
             InstrumentCard(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        Text("MCP Endpoint", style = MaterialTheme.typography.titleMedium)
+                        Text("MCP Server", style = MaterialTheme.typography.titleMedium)
                         StatusPill(if (serverState.running) VerificationStatus.VERIFIED else VerificationStatus.UNVERIFIED)
                     }
                     Text(
-                        "${serverState.bindAddress}:${serverState.port}/mcp",
+                        "POST http://${serverState.bindAddress}:${serverState.port}/mcp\nAccessibility: ${if (serverState.accessibilityConnected) "Connected" else "Offline"}",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -61,8 +64,13 @@ fun CommandCenterScreen(
                         Button(onClick = onToggleServer) {
                             Text(if (serverState.running) "Stop Server" else "Start Server")
                         }
-                        Button(onClick = onStartTask) {
+                        OutlinedButton(onClick = onStartTask) {
                             Text("Start a Task")
+                        }
+                    }
+                    if (!serverState.accessibilityConnected) {
+                        OutlinedButton(onClick = onOpenAccessibilitySettings, modifier = Modifier.fillMaxWidth()) {
+                            Text("Open Accessibility Settings")
                         }
                     }
                 }
@@ -71,9 +79,9 @@ fun CommandCenterScreen(
         item {
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 MetricTile(
-                    label = "POLICY",
-                    value = "RO-1st",
-                    hint = "5 high-blast tools off",
+                    label = "TOOLS ON",
+                    value = enabledToolCount.toString(),
+                    hint = if (serverState.requireApprovalForMutations) "Approval gate ON" else "Approval gate OFF",
                     accent = semantic.telemetry,
                     modifier = Modifier.weight(1f),
                 )
@@ -93,7 +101,7 @@ fun CommandCenterScreen(
             item {
                 InstrumentCard(modifier = Modifier.fillMaxWidth()) {
                     Text(
-                        "No workflows executed yet. Use Command to preview a read-only plan.",
+                        "No workflows planned yet. Use Command to generate a read-only-first plan.",
                         modifier = Modifier.padding(16.dp),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -110,7 +118,7 @@ fun CommandCenterScreen(
                         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(run.goal, style = MaterialTheme.typography.titleMedium)
                             Text(
-                                "${run.completedSteps}/${run.totalSteps} verified · ${run.timestampLabel}",
+                                "${run.totalSteps} steps · ${run.timestampLabel}",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )

@@ -19,42 +19,30 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import dev.badhusha.droidpilot.contracts.RiskTier
+import dev.badhusha.droidpilot.contracts.WorkflowPlan
 import dev.badhusha.droidpilot.ui.components.InstrumentCard
 import dev.badhusha.droidpilot.ui.components.RiskBadge
-
-private data class PreviewStep(val summary: String, val tier: RiskTier)
+import dev.badhusha.droidpilot.workflow.AndroidWorkflowPlanner
 
 @Composable
 fun AssistantCommandScreen(
+    onPlanRecorded: (goal: String, stepCount: Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var goal by remember { mutableStateOf("") }
-    var steps by remember { mutableStateOf<List<PreviewStep>>(emptyList()) }
+    var currentPlan by remember { mutableStateOf<WorkflowPlan?>(null) }
 
     val quickPrompts = listOf(
         "Check calendar conflicts today",
-        "Draft a reply to latest message",
-        "Inspect settings for battery usage",
+        "Draft a reply to latest WhatsApp message",
     )
 
-    fun buildPreview(input: String) {
-        val lower = input.lowercase()
-        steps = when {
-            lower.contains("reply") || lower.contains("message") -> listOf(
-                PreviewStep("Read visible conversation list (read-only)", RiskTier.READ_ONLY),
-                PreviewStep("Insert drafted reply without sending", RiskTier.DRAFT),
-                PreviewStep("Tap Send (requires explicit SHA-256 approval)", RiskTier.EXTERNAL_SEND),
-            )
-            lower.contains("delete") || lower.contains("clean") -> listOf(
-                PreviewStep("Scan visible items to list cleanup candidates", RiskTier.READ_ONLY),
-                PreviewStep("Apply destructive cleanup (requires approval)", RiskTier.DESTRUCTIVE),
-            )
-            else -> listOf(
-                PreviewStep("Capture active screen snapshot (read-only)", RiskTier.READ_ONLY),
-                PreviewStep("Summarize structured findings with untrusted-data framing", RiskTier.READ_ONLY),
-            )
-        }
+    fun generate(text: String) {
+        val cleaned = text.trim()
+        if (cleaned.isEmpty()) return
+        val plan = AndroidWorkflowPlanner.plan(cleaned)
+        currentPlan = plan
+        onPlanRecorded(plan.goal, plan.steps.size)
     }
 
     LazyColumn(
@@ -65,7 +53,7 @@ fun AssistantCommandScreen(
             Column(modifier = Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text("Command", style = MaterialTheme.typography.headlineLarge)
                 Text(
-                    "Describe a goal in plain language. DroidPilot plans read-only steps first.",
+                    "Describe a goal in plain language. DroidPilot decomposes it using read-only-first policy.",
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -82,7 +70,7 @@ fun AssistantCommandScreen(
         }
         item {
             Button(
-                onClick = { if (goal.isNotBlank()) buildPreview(goal) },
+                onClick = { generate(goal) },
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Text("Generate Safe Plan")
@@ -90,11 +78,11 @@ fun AssistantCommandScreen(
         }
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                quickPrompts.take(2).forEach { prompt ->
+                quickPrompts.forEach { prompt ->
                     OutlinedButton(
                         onClick = {
                             goal = prompt
-                            buildPreview(prompt)
+                            generate(prompt)
                         },
                         modifier = Modifier.weight(1f),
                     ) {
@@ -103,15 +91,17 @@ fun AssistantCommandScreen(
                 }
             }
         }
-        items(steps.size) { index ->
-            val step = steps[index]
-            InstrumentCard(modifier = Modifier.fillMaxWidth()) {
-                Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        Text("Step ${index + 1}", style = MaterialTheme.typography.titleMedium)
-                        RiskBadge(step.tier)
+        currentPlan?.let { plan ->
+            items(plan.steps.size) { index ->
+                val step = plan.steps[index]
+                InstrumentCard(modifier = Modifier.fillMaxWidth()) {
+                    Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                            Text("Step ${index + 1} · ${step.tool}", style = MaterialTheme.typography.titleMedium)
+                            RiskBadge(step.riskTier)
+                        }
+                        Text(step.summary, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                    Text(step.summary, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }

@@ -2,5 +2,8 @@
 package dev.badhusha.droidpilot
 
 import android.app.Application
+import dev.badhusha.droidpilot.runtime.DroidPilotRuntime
 
-class DroidPilotApp : Application()
+class DroidPilotApp : Application() {
+    val runtime: DroidPilotRuntime by lazy { DroidPilotRuntime(this) }
+}

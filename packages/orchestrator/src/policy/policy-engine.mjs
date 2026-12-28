@@ -16,6 +16,11 @@ export const DEFAULT_DENYLIST_PACKAGES = Object.freeze([
   'com.google.android.apps.nbu.paisa.user',
   'com.phonepe.app',
   'net.one97.paytm',
+  // System permission & package-installer gates
+  'com.android.permissioncontroller',
+  'com.google.android.permissioncontroller',
+  'com.android.packageinstaller',
+  'com.google.android.packageinstaller',
 ]);
 
 const SENSITIVE_PACKAGE_PATTERNS = Object.freeze([

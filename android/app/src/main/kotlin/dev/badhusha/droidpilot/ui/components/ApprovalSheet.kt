@@ -20,10 +20,6 @@ import androidx.compose.ui.unit.dp
 import dev.badhusha.droidpilot.contracts.PendingApproval
 import dev.badhusha.droidpilot.ui.theme.LocalSemanticColors
 
-/**
- * Payload-hash-bound approval sheet.
- * Host Activity must apply FLAG_SECURE while this component is visible so automated capture cannot spoof approval.
- */
 @Composable
 fun ApprovalSheet(
     approval: PendingApproval,
@@ -40,14 +36,14 @@ fun ApprovalSheet(
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 RiskBadge(tier = approval.riskTier)
                 Text(
-                    text = "EXPIRES ${approval.expiresInSeconds}s",
+                    text = "EXPIRES ${approval.remainingSeconds()}s",
                     style = MaterialTheme.typography.labelSmall,
                     color = semantic.approval,
                 )
             }
             Text(text = approval.stepTitle, style = MaterialTheme.typography.titleMedium)
             Text(
-                text = "Target: ${approval.targetApp} · ${approval.canonicalSummary}",
+                text = "Tool: ${approval.toolName} · Target: ${approval.targetApp}\n${approval.canonicalSummary}",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

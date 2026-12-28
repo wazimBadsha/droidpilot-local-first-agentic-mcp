@@ -1,0 +1,15 @@
+{
+  "name": "droidpilot-local-first-agentic-mcp",
+  "version": "2.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Root scripts for DroidPilot MCP zero-dependency packages and static web portal",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node packages/config-tools/generate-theme.mjs && node apps/web/scripts/build.mjs",
+    "test": "node --test packages/orchestrator/test/*.test.mjs packages/cli/test/*.test.mjs packages/config-tools/test/*.test.mjs apps/web/test/*.test.mjs",
+    "check": "node packages/config-tools/check-integrity.mjs"
+  }
+}

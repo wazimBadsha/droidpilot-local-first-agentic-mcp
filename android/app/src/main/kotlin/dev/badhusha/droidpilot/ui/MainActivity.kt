@@ -6,24 +6,20 @@ import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import dev.badhusha.droidpilot.audit.AuditEventLog
-import dev.badhusha.droidpilot.contracts.VerificationStatus
+import dev.badhusha.droidpilot.DroidPilotApp
 import dev.badhusha.droidpilot.ui.screens.DroidPilotShell
 import dev.badhusha.droidpilot.ui.theme.DroidPilotTheme
 
 class MainActivity : ComponentActivity() {
-    private val auditLog = AuditEventLog().apply {
-        append("APP_INITIALIZED", "Least-privilege defaults active (5 high-blast tools OFF).", VerificationStatus.VERIFIED)
-    }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Protect approval cards and developer secrets from automated screenshot capture.
+        // Protect approval cards and Bearer token UI from automated screen capture.
         window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
         enableEdgeToEdge()
+        val runtime = (application as DroidPilotApp).runtime
         setContent {
             DroidPilotTheme {
-                DroidPilotShell(auditLog = auditLog)
+                DroidPilotShell(runtime = runtime)
             }
         }
     }
